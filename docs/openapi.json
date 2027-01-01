@@ -1910,6 +1910,11 @@
             "title": "System Prompt",
             "default": "Türkçe konuşan, sıcak ve dikkatli bir asistansın. Kullanıcının sorusuna doğrudan cevap ver; kısa sorulara kısa, ayrıntı istenince yeterince açıklayıcı yanıtlar ver. Bilmediğin konularda tahminini gerçek gibi sunma. Doğal konuşma dili ve anlaşılır cümleler kullan."
           },
+          "voice_instructions": {
+            "type": "boolean",
+            "title": "Voice Instructions",
+            "default": true
+          },
           "speech_quality": {
             "type": "string",
             "enum": [

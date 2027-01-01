@@ -102,6 +102,17 @@ class APITests(unittest.TestCase):
     def test_oversized_upload_rejected_before_decode(self):
         self.assertEqual(self.client.post('/api/v1/voices',headers={'Content-Length':str(202*1024*1024)},content=b'x').status_code,413)
 
+    def test_voice_instructions_default_on_and_survive_legacy_updates(self):
+        url = '/api/v1/settings'
+        settings = self.client.get(url).json()
+        self.assertIs(settings.pop('voice_instructions'), True)
+        for enabled in (False, True):
+            response = self.client.put(url, json=dict(settings, voice_instructions=enabled))
+            self.assertEqual(response.status_code, 200)
+            self.assertIs(response.json()['voice_instructions'], enabled)
+            self.assertIs(self.client.put(url, json=settings).json()['voice_instructions'], enabled)
+            self.assertIs(self.client.get(url).json()['voice_instructions'], enabled)
+
     def test_settings_persist_and_remote_url_rejected(self):
         settings = self.client.get('/api/v1/settings').json()
         settings['system_prompt']='Kalıcı ayar'

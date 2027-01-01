@@ -18,6 +18,11 @@ test("chat speech rate is editable, saved and restored after a reload", async ({
     await openSettings();
     const speed = page.getByRole("slider", { name: "Sohbet konuşma hızı" });
     await expect(speed).toHaveValue(String(original.chat_speech_rate));
+    const rules = page.getByRole("checkbox", {
+      name: "Sesli yanıtlara konuşma kuralları ekle",
+    });
+    await expect(rules).toBeChecked({ checked: original.voice_instructions });
+    await rules.click();
     await speed.focus();
     await speed.press("Home");
     await speed.press("ArrowRight");
@@ -34,6 +39,7 @@ test("chat speech rate is editable, saved and restored after a reload", async ({
     await page.reload();
     await openSettings();
     await expect(speed).toHaveValue("0.85");
+    await expect(rules).toBeChecked({ checked: !original.voice_instructions });
     await expect(page.getByLabel("SİSTEM PROMPT’U")).toHaveValue(
       original.system_prompt,
     );

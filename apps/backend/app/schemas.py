@@ -45,6 +45,7 @@ class Settings(BaseModel):
     llm_model: str = Field(default='', max_length=300)
     temperature: float = Field(default=0.7, ge=0, le=2)
     system_prompt: str = Field(default=DEFAULT_SYSTEM_PROMPT, max_length=12000)
+    voice_instructions: bool = True
     speech_quality: Literal['fast','balanced','quality'] = 'balanced'
     compare_candidates: bool = False
     chat_speech_rate: float = Field(default=0.9, ge=0.75, le=1.15)

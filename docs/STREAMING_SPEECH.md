@@ -14,12 +14,12 @@ eder. Bu bloklar ve tamamlanmamış gizli içerik seslendirilmez. Ekrandaki
 orijinal LLM metni korunur. Ondalık sayılar, yaygın kısaltmalar, tarih ve
 madde numarası sonundaki noktalar ilk parçayı yanlışlıkla bölmez.
 
-Kullanıcının mevcut Zehra karakter prompt'u değiştirilmez. Sesli isteklerin
-etkin sistem prompt'una doğal cümle, anlamlı virgül/nokta ve doğrudan
-seslendirilebilir çıktı kuralları eklenir. Yazılı yanıtlara bu ek uygulanmaz.
-`[durakla]` veya SSML gibi yönergeler üretmesi istenmez; Chatterbox bunları
-bir kontrol protokolü olarak desteklemez. Ayrıntı isteyen soruların kapsamı
-gereksiz bir cümle sayısı sınırıyla daraltılmaz.
+Varsayılan olarak sesli isteklerde sistem prompt'una doğal cümle ve
+noktalama kuralları eklenir. Kendi talimatlarınızı tek başına kullanmak için
+Ayarlar'da **Sesli yanıtlara konuşma kuralları ekle** seçeneğini kapatıp
+kaydedin (`voice_instructions: false`). Kayıtlı sistem prompt'u, yazılı yanıtlar,
+seslendirme hızı ve parça sonu duraklamaları bu ayardan etkilenmez.
+`[durakla]` veya SSML gibi ifadeler ses motoruna komut vermez ve sesli okunabilir.
 
 Tempo ayrıca gerçek ses üzerinde uygulanır: `chat_speech_rate` varsayılan
 0,90; aralık 0,75–1,15. Ayarlar ekranından kaydedilir ve sonraki sohbet
