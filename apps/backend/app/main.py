@@ -170,6 +170,9 @@ def create_app(store=None, provider=None, network=None):
     @app.put('/api/v1/settings', response_model=Settings)
     async def save_settings(body: Settings):
         previous = store.settings()
+        # Older clients omit this option when saving unrelated settings.
+        if 'voice_instructions' not in body.model_fields_set:
+            body.voice_instructions = previous['voice_instructions']
         if previous['tts_device'] != body.tts_device:
             if engines.gpu_lock.locked() or not engines.queue.empty():
                 raise HTTPException(409, 'Cihazı değiştirmeden önce işleri tamamlayın veya iptal edin.')

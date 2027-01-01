@@ -132,6 +132,28 @@ class StreamingTests(unittest.IsolatedAsyncioTestCase):
         await self.engine.close()
         self.tmp.cleanup()
 
+    async def test_voice_instructions_can_be_disabled_without_disabling_speech(self):
+        custom = '  Özel talimat.\n日本語 🎧  '
+        self.store.put('settings', dict(id='app', system_prompt=custom,
+                                       voice_instructions=False, chat_speech_rate=.85))
+        events, prompts = [], []
+
+        class LM:
+            async def stream(inner, messages, model):
+                prompts.append(messages[0]['content'])
+                yield 'Bunu birlikte adım adım çözebiliriz.'
+
+        async def emit(event):
+            events.append(event)
+
+        await ChatService(self.store, LM(), self.engine).turn(
+            Chat(text='Konuşalım'), emit, asyncio.Event(), request_id='custom-prompt')
+        self.assertEqual(prompts, [custom])
+        audio = next(event for event in events if event['type'] == 'audio')
+        job = self.store.get('job', audio['job_id'])
+        self.assertEqual(job['speech_rate'], .85)
+        self.assertEqual(job['trailing_pause_ms'], 280)
+
     async def test_audio_is_delivered_while_llm_is_still_streaming(self):
         audio_ready = asyncio.Event()
         self.store.put('settings', dict(id='app', speech_quality='fast'))

@@ -841,6 +841,11 @@ export interface components {
              */
             system_prompt: string;
             /**
+             * Voice Instructions
+             * @default true
+             */
+            voice_instructions: boolean;
+            /**
              * Speech Quality
              * @default balanced
              * @enum {string}

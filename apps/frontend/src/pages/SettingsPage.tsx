@@ -133,11 +133,18 @@ export default function SettingsPage({
             onChange={(e) => set("system_prompt", e.target.value)}
             rows={5}
           />
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={value.voice_instructions ?? true}
+              onChange={(e) => set("voice_instructions", e.target.checked)}
+            />
+            Sesli yanıtlara konuşma kuralları ekle
+          </label>
           <p className="help-text">
-            Sesli yanıtlara otomatik olarak doğal cümle ve noktalama kuralları
-            eklenir. Ses parçasının sonundaki virgül kısa, cümle sonu daha uzun
-            bir duraklama sağlar. Gerçek konuşma temposunu aşağıdaki hız ayarı
-            belirler.
+            Kapattığınızda sesli sohbet yalnızca yukarıdaki sistem prompt’unu
+            kullanır. Seslendirme, konuşma hızı ve noktalama işaretlerine göre
+            verilen duraklamalar değişmez.
           </p>
         </section>
         <section className="panel padded">

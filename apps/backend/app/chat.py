@@ -108,7 +108,8 @@ class ChatService:
                 voice_params = {k: voice.get(k) for k in ('exaggeration', 'cfg_weight')}
                 self.active_voices[voice_id] = self.active_voices.get(voice_id, 0) + 1
                 voice_reserved = True
-            messages = [dict(role='system', content=conversation_prompt(settings['system_prompt'], request.speak))]
+            add_instructions = request.speak and settings['voice_instructions']
+            messages = [dict(role='system', content=conversation_prompt(settings['system_prompt'], add_instructions))]
             # Bound context; interrupted assistant messages aren't sent as complete answers.
             messages += completed_context(conversation['messages'][-60:])
             queue = asyncio.Queue(maxsize=16)
